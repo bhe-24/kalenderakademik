@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalender Akademik - Cendekia Aksara</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        :root {
+            --primary-color: #003366;
+            --secondary-color: #005a9c;
+            --accent-color: #f0f4f8;
+            --border-color: #e3e9ef;
+            --text-color: #333;
+            --text-light: #6c757d;
+            --exam-color: #ffc107;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--accent-color);
+            margin: 0;
+            padding: 20px;
+            color: var(--text-color);
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        header h1 {
+            color: var(--primary-color);
+            margin: 0;
+            font-size: 2em;
+        }
+        header p {
+            margin: 5px 0 0;
+            color: var(--text-light);
+        }
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            border-left: 3px solid var(--secondary-color);
+        }
+        .event-card {
+            background-color: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            animation: fadeIn 0.5s ease-out forwards;
+            opacity: 0;
+        }
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        .event-card::before {
+            content: '';
+            position: absolute;
+            left: -42px;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 3px var(--secondary-color);
+        }
+        .event-card.ujian::before {
+            background-color: var(--exam-color);
+            box-shadow: 0 0 0 3px var(--exam-color);
+        }
+        .event-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        .event-icon {
+            font-size: 1.5em;
+        }
+        .event-title {
+            flex-grow: 1;
+        }
+        .week-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 0;
+        }
+        .date-range {
+            font-size: 0.9em;
+            color: var(--text-light);
+            font-weight: 600;
+            margin: 0;
+        }
+        .event-details .subject {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin: 0;
+        }
+        .event-details .instructor {
+            font-size: 1em;
+            color: var(--text-light);
+            margin: 5px 0 0;
+        }
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .container { padding: 20px; }
+            header h1 { font-size: 1.8em; }
+            .timeline { padding-left: 20px; }
+            .event-card::before { left: -31px; }
+        }
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Kalender Akademik</h1>
+            <p>Cendekia Aksara - Semester Ganjil 2025</p>
+        </header>
+
+        <div class="timeline">
+            <div class="event-card" style="animation-delay: 0.1s;">
+                <div class="event-header">
+                    <div class="event-icon">📖</div>
+                    <div class="event-title">
+                        <h2 class="week-title">Minggu Pertama</h2>
+                        <p class="date-range">22 - 27 September 2025</p>
+                    </div>
+                </div>
+                <div class="event-details">
+                    <p class="subject">Seni Menemukan Cerita</p>
+                    <p class="instructor">Oleh: Lutfiyani</p>
+                </div>
+            </div>
+
+            <div class="event-card" style="animation-delay: 0.2s;">
+                <div class="event-header">
+                    <div class="event-icon">📖</div>
+                    <div class="event-title">
+                        <h2 class="week-title">Minggu Kedua</h2>
+                        <p class="date-range">28 September - 4 Oktober 2025</p>
+                    </div>
+                </div>
+                <div class="event-details">
+                    <p class="subject">Seni Menghidupkan Dunia</p>
+                    <p class="instructor">Oleh: Nadia Fatimah Azzahra</p>
+                </div>
+            </div>
+
+            <div class="event-card" style="animation-delay: 0.3s;">
+                <div class="event-header">
+                    <div class="event-icon">📖</div>
+                    <div class="event-title">
+                        <h2 class="week-title">Minggu Ketiga</h2>
+                        <p class="date-range">5 - 11 Oktober 2025</p>
+                    </div>
+                </div>
+                <div class="event-details">
+                    <p class="subject">Seni Menjalin Peristiwa</p>
+                    <p class="instructor">Oleh: Salsa Bila Aprilya</p>
+                </div>
+            </div>
+
+            <div class="event-card" style="animation-delay: 0.4s;">
+                <div class="event-header">
+                    <div class="event-icon">📖</div>
+                    <div class="event-title">
+                        <h2 class="week-title">Minggu Keempat</h2>
+                        <p class="date-range">12 - 18 Oktober 2025</p>
+                    </div>
+                </div>
+                <div class="event-details">
+                    <p class="subject">Seni Memoles Naskah</p>
+                    <p class="instructor">Oleh: M. Bayu Aji Tolafudin</p>
+                </div>
+            </div>
+
+            <div class="event-card ujian" style="animation-delay: 0.5s;">
+                <div class="event-header">
+                    <div class="event-icon">⭐</div>
+                    <div class="event-title">
+                        <h2 class="week-title">Minggu Kelima</h2>
+                        <p class="date-range">19 - 25 Oktober 2025</p>
+                    </div>
+                </div>
+                <div class="event-details">
+                    <p class="subject">Ujian Tengah Semester</p>
+                </div>
+            </div>
+
+            <div class="event-card" style="animation-delay: 0.6s;">
+                <div class="event-header">
+                    <div class="event-icon">📖</div>
+                    <div class="event-title">
+                        <h2 class="week-title">Minggu Keenam</h2>
+                        <p class="date-range">26 Oktober - 1 November 2025</p>
+                    </div>
+                </div>
+                <div class="event-details">
+                    <p class="subject">Seni Menemukan Cerita (Lanjutan)</p>
+                    <p class="instructor">Oleh: Lutfiyani</p>
+                </div>
+            </div>
+
+            <div class="event-card" style="animation-delay: 0.7s;">
+                <div class="event-header">
+                    <div class="event-icon">📖</div>
+                    <div class="event-title">
+                        <h2 class="week-title">Minggu Ketujuh</h2>
+                        <p class="date-range">2 - 8 November 2025</p>
+                    </div>
+                </div>
+                <div class="event-details">
+                    <p class="subject">Seni Menghidupkan Dunia (Lanjutan)</p>
+                    <p class="instructor">Oleh: Nadia Fatimah Azzahra</p>
+                </div>
+            </div>
+
+            <div class="event-card" style="animation-delay: 0.8s;">
+                <div class="event-header">
+                    <div class="event-icon">📖</div>
+                    <div class="event-title">
+                        <h2 class="week-title">Minggu Kedelapan</h2>
+                        <p class="date-range">9 - 15 November 2025</p>
+                    </div>
+                </div>
+                <div class="event-details">
+                    <p class="subject">Seni Menjalin Peristiwa (Lanjutan)</p>
+                    <p class="instructor">Oleh: Salsa Bila Aprilya</p>
+                </div>
+            </div>
+
+            <div class="event-card" style="animation-delay: 0.9s;">
+                <div class="event-header">
+                    <div class="event-icon">📖</div>
+                    <div class="event-title">
+                        <h2 class="week-title">Minggu Kesembilan</h2>
+                        <p class="date-range">16 - 22 November 2025</p>
+                    </div>
+                </div>
+                <div class="event-details">
+                    <p class="subject">Seni Memoles Naskah (Lanjutan)</p>
+                    <p class="instructor">Oleh: M. Bayu Aji Tolafudin</p>
+                </div>
+            </div>
+
+            <div class="event-card ujian" style="animation-delay: 1s;">
+                <div class="event-header">
+                    <div class="event-icon">⭐</div>
+                    <div class="event-title">
+                        <h2 class="week-title">Minggu Kesepuluh</h2>
+                        <p class="date-range">23 - 29 November 2025</p>
+                    </div>
+                </div>
+                <div class="event-details">
+                    <p class="subject">Ujian Akhir Semester & Pembagian KHS</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
